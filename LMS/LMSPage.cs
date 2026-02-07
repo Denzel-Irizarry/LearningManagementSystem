@@ -116,15 +116,16 @@ namespace LearningManagementSystem
             updateCurrentStudent = new UpdateStudent();
             LoginPanel(updateCurrentStudent);
 
+            /*updateCurrentStudent.SubmitUpdate += 
+             * example below
+            //addStudentPanel.studentSubmitted += AddStudentPanel_StudentSubmitted;
+            */
+
             //final step to reshow the panel
             //LoginPanel(showCurrentDataPanel);
         }
 
-        /*private void toolRefresh_click(object sender, EventArgs e)
-         * {
-         * updateCurrentStudent = new UpdateStudent();
-         * LoginPanel(updateCurrentStudent);
-         * }
-         */
+       
+         
     }
 }

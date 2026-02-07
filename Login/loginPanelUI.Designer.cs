@@ -66,6 +66,7 @@
             // 
             txtPasswordInput.Location = new Point(124, 51);
             txtPasswordInput.Name = "txtPasswordInput";
+            txtPasswordInput.PasswordChar = '*';
             txtPasswordInput.Size = new Size(128, 29);
             txtPasswordInput.TabIndex = 3;
             // 

@@ -10,6 +10,7 @@ namespace LearningManagementSystem.LMS
 {
     public partial class UpdateStudent : UserControl
     {
+        public event EventHandler? SubmitUpdate;
         public UpdateStudent()
         {
             InitializeComponent();
@@ -19,6 +20,7 @@ namespace LearningManagementSystem.LMS
         {
             this.Show();
         }
+
 
     }
 }

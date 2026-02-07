@@ -15,6 +15,7 @@ namespace LearningManagementSystem.LMS
             ApplicationConfiguration.Initialize();
             Data.students.Add(new Students(firstName: "Brandon", lastname: "Sanderson", gpaValue: 4));
             Data.students.Add(new Students(firstName: "Juan", lastname: "Lopez", gpaValue: 3.2));
+
             Data.admins.Add(new Admin(firstName: "Teacher", lastname: "Admin"));
 
 

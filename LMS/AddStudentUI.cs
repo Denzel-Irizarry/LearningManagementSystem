@@ -50,6 +50,14 @@ namespace LearningManagementSystem.LMS
                 else
                 {
                     double.TryParse(txtGPA.Text, out double value);
+                    if(value < 0 || value > 4.5)
+                    {
+                        MessageBox.Show("Invalid GPA input");
+                        txtFistName.Clear();
+                        txtLastName.Clear();
+                        txtGPA.Clear();
+                        return;
+                    }
                     Students newStudent = new Students(txtFistName.Text, txtLastName.Text, value);
                     Data.students.Add(newStudent);
                 }
