@@ -6,6 +6,7 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
+using LearningManagementSystem.CustomExceptions;
 
 namespace LearningManagementSystem.LMS
 {
@@ -34,15 +35,48 @@ namespace LearningManagementSystem.LMS
 
         private void btnAddStudent_Click(object sender, EventArgs e)
         {
-            double.TryParse(txtGPA.Text, out double value);
-            Students newStudent = new Students(txtFistName.Text, txtLastName.Text, value);
-            Data.students.Add(newStudent);
+            try
+            {
+                if (string.IsNullOrEmpty(txtFistName.Text) || string.IsNullOrEmpty(txtLastName.Text))
+                {
+                    string firstName = "Invalid First Name";
+                    throw new InvalidStudentNameException($"{firstName}");
+                }
+                else if (string.IsNullOrEmpty(txtLastName.Text))
+                {
+                    string lastName = "Invalid Last Name";
+                    throw new InvalidStudentNameException($"{lastName}");
+                }
+                else
+                {
+                    double.TryParse(txtGPA.Text, out double value);
+                    Students newStudent = new Students(txtFistName.Text, txtLastName.Text, value);
+                    Data.students.Add(newStudent);
+                }
+            }
+            catch(InvalidStudentNameException ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"ERROR: {ex.Message}", "ERROR!");
 
-            studentSubmitted?.Invoke(this, EventArgs.Empty);
-            
+            }
+            finally
+            {
+                //this will return to showing student data again after failure
+                studentSubmitted?.Invoke(this, EventArgs.Empty);
+            }
         }
-        
 
+        private void btnReturn_Click(object sender, EventArgs e)
+        {
+            //no data is added but event is sent to event handler in LMSPage to refesh window to current students
+            studentSubmitted?.Invoke(this, EventArgs.Empty);
+        }
+
+       
     }
 
 }

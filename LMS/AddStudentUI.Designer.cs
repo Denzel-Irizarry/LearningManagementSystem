@@ -35,6 +35,7 @@
             txtLastName = new TextBox();
             txtGPA = new TextBox();
             btnAddStudent = new Button();
+            btnReturn = new Button();
             SuspendLayout();
             // 
             // lblFirstName
@@ -88,7 +89,7 @@
             // 
             // btnAddStudent
             // 
-            btnAddStudent.Location = new Point(195, 194);
+            btnAddStudent.Location = new Point(130, 205);
             btnAddStudent.Name = "btnAddStudent";
             btnAddStudent.Size = new Size(141, 60);
             btnAddStudent.TabIndex = 6;
@@ -96,10 +97,21 @@
             btnAddStudent.UseVisualStyleBackColor = true;
             btnAddStudent.Click += btnAddStudent_Click;
             // 
+            // btnReturn
+            // 
+            btnReturn.Location = new Point(342, 205);
+            btnReturn.Name = "btnReturn";
+            btnReturn.Size = new Size(141, 60);
+            btnReturn.TabIndex = 7;
+            btnReturn.Text = "Return Menu";
+            btnReturn.UseVisualStyleBackColor = true;
+            btnReturn.Click += btnReturn_Click;
+            // 
             // AddStudentUI
             // 
             AutoScaleDimensions = new SizeF(9F, 21F);
             AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(btnReturn);
             Controls.Add(btnAddStudent);
             Controls.Add(txtGPA);
             Controls.Add(txtLastName);
@@ -124,5 +136,6 @@
         private TextBox txtLastName;
         private TextBox txtGPA;
         private Button btnAddStudent;
+        private Button btnReturn;
     }
 }

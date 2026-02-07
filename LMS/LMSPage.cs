@@ -17,6 +17,7 @@ namespace LearningManagementSystem
         //instantiate UI Panels ctls
         private AddStudentUI addStudentPanel;
         private ShowCurrentDataUI showCurrentDataPanel;
+        public UpdateStudent updateCurrentStudent;
          
         public LMSPage()
         {
@@ -32,7 +33,7 @@ namespace LearningManagementSystem
         {
             showCurrentDataPanel.DeleteSelectedRow();
         }
-        private void AddStudentPanel_StudentSubmitted(object sneder, EventArgs e)
+        public void AddStudentPanel_StudentSubmitted(object sender, EventArgs e)
         {
             showCurrentDataPanel = new ShowCurrentDataUI();
             LoginPanel(showCurrentDataPanel);
@@ -108,11 +109,22 @@ namespace LearningManagementSystem
             
         }
 
+        
         private void toolUpdateStdnt_Click(object sender, EventArgs e)
         {
-            
+            //showCurrentDataPanel.
+            updateCurrentStudent = new UpdateStudent();
+            LoginPanel(updateCurrentStudent);
+
+            //final step to reshow the panel
+            //LoginPanel(showCurrentDataPanel);
         }
 
-
+        /*private void toolRefresh_click(object sender, EventArgs e)
+         * {
+         * updateCurrentStudent = new UpdateStudent();
+         * LoginPanel(updateCurrentStudent);
+         * }
+         */
     }
 }

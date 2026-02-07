@@ -13,6 +13,12 @@ namespace LearningManagementSystem.LMS
         public UpdateStudent()
         {
             InitializeComponent();
+            
         }
+        private void UpdateStudent_Load(object sender, EventArgs e)
+        {
+            this.Show();
+        }
+
     }
 }

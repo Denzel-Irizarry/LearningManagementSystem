@@ -1,4 +1,5 @@
-﻿using LearningManagementSystem.Users;
+﻿using LearningManagementSystem.LMS;
+using LearningManagementSystem.Users;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -18,10 +19,6 @@ namespace LearningManagementSystem
             Admin = 3
         }
 
-        /*
-         * public event EventHandler<EventArgs> SignUp;
-         * haven't decided how to implement yet
-         */
         public SignUpUserCtl()
         {
             InitializeComponent();
@@ -29,6 +26,7 @@ namespace LearningManagementSystem
 
         private void lblSubmit_Click(object sender, EventArgs e)
         {
+            try { 
             string firstName = txtFirstName.Text;
             string lastName = txtLastName.Text;
 
@@ -59,6 +57,16 @@ namespace LearningManagementSystem
                 comboUserType.SelectedIndex = -1;
 
             }
+            }
+            catch (ArgumentException ex)
+            {
+                MessageBox.Show($"ERROR: {ex.Message}");
+            }
+            catch(Exception ex)
+            {
+                MessageBox.Show($"ERROR: {ex.Message}");
+            }
+
 
 
         }
@@ -71,14 +79,18 @@ namespace LearningManagementSystem
         public void AddTeacher(string firstName, string lastName)
         {
             Teacher newTeacher = new Teacher(firstName, lastName);
+            Data.teachers.Add(newTeacher);
         }
         public void AddStudent(string firstName, string lastName)
         {
             Students newStudent = new Students(firstName, lastName);
+            Data.students.Add(newStudent);
+
         }
         private void AddAdmin(string firstName, string lastName)
         {
             Admin newAdmin = new Admin(firstName, lastName);
+            Data.admins.Add(newAdmin);
         }
         
     }
