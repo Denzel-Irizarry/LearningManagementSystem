@@ -1,4 +1,5 @@
-﻿using System;
+﻿using LearningManagementSystem.Users;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -20,17 +21,51 @@ namespace LearningManagementSystem
 
         private void lvlSubmitLogin_Click(object sender, EventArgs e)
         {
+            //instantiate variables needed for verification of user input
             var userLoginInput = txtUsernameInput.Text;
             var paswdLoginInput = txtPasswordInput.Text;
+            bool loginSuccess = false;
+            
+            //checks to see if a student is signing in 
+            foreach(Students student in Data.students)
+            {
+                if(student.Username == userLoginInput && student.Password == paswdLoginInput)
+                {
+                    loginSuccess = true; 
+                    break; 
+                }
+            }
 
-            /*
-             * place holder to verify text here/logic
-             * if username/password is in teacher, student, or admin
-             */
+            //checks to see if a teacher is singing in
+            foreach(Teacher teacher in Data.teachers)
+            {
+                if(teacher.Username == userLoginInput && teacher.Password == paswdLoginInput)
+                {
+                    loginSuccess = true;
+                    break;
+                }
+            }
+            //checks to see if an admin is signing in 
+            foreach(Admin admin in Data.admins)
+            {
+                if(admin.Username == userLoginInput && admin.Password == paswdLoginInput)
+                {
+                    loginSuccess = true;
+                    break;
+                }
+            }
 
-            //sending the
-            ActionRequested?.Invoke(this, "LogIn");
 
+            if (loginSuccess = true)
+            {
+                //firing signal to login and change screen
+                ActionRequested?.Invoke(this, "LogIn");
+            }
+            else
+            {
+                MessageBox.Show("Invalid username or password", "Try again");
+            }
+            
             //clear input after sending 
             txtUsernameInput.Clear();
             txtPasswordInput.Clear();
